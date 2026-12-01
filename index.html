@@ -1,88 +1,41 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111827">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VAELQOR | Creator Catalogue</title>
 <style>
-:root{--ink:#172033;--muted:#697386;--line:#e7eaf0;--paper:#f4f5f8;--accent:#c8a66b;--navy:#101827}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:1160px;margin:0 auto;padding:30px 22px 56px}
-header{background:var(--navy);color:#fff;border-radius:24px;padding:34px 32px;margin-bottom:26px;position:relative;overflow:hidden;box-shadow:0 18px 45px #10182720}
-header:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff22;border-radius:50%;right:-70px;top:-105px;box-shadow:0 0 0 24px #ffffff08,0 0 0 48px #ffffff06}
-.brand{font-size:12px;letter-spacing:.24em;color:#d8bd91;font-weight:700}
-h1{font-size:clamp(29px,5vw,43px);line-height:1.08;margin:15px 0 10px;letter-spacing:-.04em}
-.sub{margin:0;color:#c7ced9;font-size:14px;max-width:640px;line-height:1.65}
-.meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
-.pill{border:1px solid #ffffff30;border-radius:999px;padding:7px 11px;font-size:12px;color:#e8eaf0}
-.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0}
-input{flex:1;min-width:190px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:13px 14px;font-size:14px;outline:none}
-input:focus{border-color:#b99b69;box-shadow:0 0 0 3px #c7a56b22}
-.count{font-size:13px;color:var(--muted);white-space:nowrap}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:17px}
-.card{background:#fff;border:1px solid var(--line);border-radius:19px;padding:19px;box-shadow:0 5px 20px #1720330a;display:flex;flex-direction:column;min-height:218px;transition:transform .18s ease,box-shadow .18s ease}
-.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #17203312}
-.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.name{font-weight:750;font-size:16px;line-height:1.3}
-.handle{font-size:13px;color:var(--muted);margin-top:4px}
-.followers{background:#f3f0e9;color:#775d35;border-radius:9px;padding:6px 8px;font-size:12px;font-weight:700;white-space:nowrap}
-.prices{border-top:1px solid var(--line);margin-top:16px;padding-top:13px;display:grid;gap:9px}
-.price-row{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted)}
-.price-row strong{color:var(--ink);font-size:14px}
-.total{margin-top:2px;padding-top:9px;border-top:1px dashed var(--line);color:var(--ink);font-weight:700}
-.actions{display:flex;gap:9px;margin-top:auto;padding-top:16px}
-a.btn{display:inline-flex;justify-content:center;align-items:center;text-decoration:none;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:650;flex:1}
-.insta{background:var(--navy);color:#fff;transition:background .18s ease}
-.insta:hover{background:#26364f}
-footer{color:var(--muted);font-size:11px;text-align:center;line-height:1.6;margin-top:26px}
-.empty{grid-column:1/-1;background:#fff;border:1px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--muted)}
-@media(max-width:480px){.wrap{padding:14px 12px 32px}header{padding:23px 19px;border-radius:18px}.grid{grid-template-columns:1fr}.card{min-height:0}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header>
-  <div class="brand">VAELQOR <span style="color:#ffffff80;letter-spacing:.12em;font-weight:500">/ CREATOR PARTNERSHIPS</span></div>
-  <h1>Creator Catalogue</h1>
-  <p class="sub">A curated creator network for brand campaigns. Explore creator profiles, audience size and campaign commercials in one place.</p>
-  <div class="meta"><span class="pill">19 creator profiles</span><span class="pill">Instagram profile links</span><span class="pill">Rates in INR</span></div>
-</header>
-<div class="section-intro" style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:0 0 10px"><div><div style="font-size:11px;letter-spacing:.16em;color:#9a7b4c;font-weight:800">THE SHORTLIST</div><div style="font-size:20px;font-weight:750;letter-spacing:-.02em;margin-top:4px">Explore creators</div></div><div style="font-size:12px;color:#697386">Select a profile to view Instagram</div></div>
-<div class="toolbar">
-  <input id="search" type="search" placeholder="Search creator name or Instagram handle…" aria-label="Search creators">
-  <span class="count" id="count">19 creators</span>
-</div>
-<main class="grid" id="grid"></main>
-<footer>VAELQOR • All commercials are in INR and indicative, subject to creator availability, final deliverables and campaign scope.</footer>
-</div>
-<script>
-const creators = [{"name": "Nishi Seth", "handle": "@nishi8314", "profile": "https://www.instagram.com/nishi8314/", "followers": "18.2K", "reel": 15000, "usage": 10000, "total": 25000}, {"name": "Himani Mehta", "handle": "@_slayy_himani_", "profile": "https://www.instagram.com/_slayy_himani_/", "followers": "32.1K", "reel": 23000, "usage": 12000, "total": 35000}, {"name": "Prajal Sharma", "handle": "@theprajalsharmaa", "profile": "https://www.instagram.com/theprajalsharmaa/", "followers": "77K", "reel": 30000, "usage": 15000, "total": 45000}, {"name": "Kranti Bhalerao", "handle": "@heykrantii", "profile": "https://www.instagram.com/heykrantii/", "followers": "51K", "reel": 24000, "usage": 9000, "total": 33000}, {"name": "Priyanka Borse", "handle": "@apli_piuu", "profile": "https://www.instagram.com/apli_piuu/", "followers": "12K", "reel": 14000, "usage": 6000, "total": 20000}, {"name": "Kunika Jain", "handle": "@kunika_jain", "profile": "https://www.instagram.com/kunika_jain/", "followers": "10K", "reel": 12000, "usage": 10000, "total": 22000}, {"name": "Ritika Chauhan", "handle": "@ritichauhan_", "profile": "https://www.instagram.com/ritichauhan_/", "followers": "15.77K", "reel": 15000, "usage": 12000, "total": 27000}, {"name": "Harshita Chhetri", "handle": "@khushi.chhetri_", "profile": "https://www.instagram.com/khushi.chhetri_/", "followers": "34K", "reel": 22000, "usage": 10000, "total": 32000}, {"name": "Riya Shakya", "handle": "@riya_shakya_09", "profile": "https://www.instagram.com/riya_shakya_09/", "followers": "75K", "reel": 26000, "usage": 18000, "total": 44000}, {"name": "Gaishini Panmoli", "handle": "@meiluu._", "profile": "https://www.instagram.com/meiluu._/", "followers": "12.578K", "reel": 14000, "usage": 9000, "total": 23000}, {"name": "Deeksha Porwal", "handle": "@deeksha_.02", "profile": "https://www.instagram.com/deeksha_.02/", "followers": "27.5K", "reel": 15000, "usage": 10000, "total": 25000}, {"name": "Ananya Ray", "handle": "@also__ananya_", "profile": "https://www.instagram.com/also__ananya_/", "followers": "1.075K", "reel": 5000, "usage": 3000, "total": 8000}, {"name": "Divya Rana", "handle": "@rana_divu098", "profile": "https://www.instagram.com/rana_divu098/", "followers": "55.3K", "reel": 22000, "usage": 11000, "total": 33000}, {"name": "Aishwarya Gupta", "handle": "@i.aishwaryagupta", "profile": "https://www.instagram.com/i.aishwaryagupta/", "followers": "294K", "reel": 45000, "usage": 10000, "total": 55000}, {"name": "Bharti Shrestha", "handle": "@bhartishrestha95", "profile": "https://www.instagram.com/bhartishrestha95/", "followers": "11K", "reel": 10000, "usage": 9000, "total": 19000}, {"name": "Meenakshi Dwivedi", "handle": "@their_bubbles", "profile": "https://www.instagram.com/their_bubbles/", "followers": "57K", "reel": 19000, "usage": 9000, "total": 28000}, {"name": "Chicstructures", "handle": "@chicstructures", "profile": "https://www.instagram.com/chicstructures/", "followers": "49K+", "reel": 18000, "usage": 12000, "total": 30000}, {"name": "Neha Singh", "handle": "@_.neha___08", "profile": "https://www.instagram.com/_.neha___08/", "followers": "21.7K", "reel": 12000, "usage": 9000, "total": 21000}, {"name": "Rupali Arora", "handle": "@rupali_arora_98", "profile": "https://www.instagram.com/rupali_arora_98/", "followers": "38K", "reel": 25000, "usage": 19000, "total": 44000}];
-const rupees = n => new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(n);
-const grid = document.getElementById('grid');
-const search = document.getElementById('search');
-const count = document.getElementById('count');
-function render(){
-  const q = search.value.trim().toLowerCase();
-  const filtered = creators.filter(c => c.name.toLowerCase().includes(q) || c.handle.toLowerCase().includes(q));
-  count.textContent = `${filtered.length} of ${creators.length} creators`;
-  grid.innerHTML = filtered.length ? filtered.map(c => `
-    <article class="card">
-      <div class="top">
-        <div><div class="name">${c.name}</div><div class="handle">${c.handle}</div></div>
-        <span class="followers">${c.followers} followers</span>
-      </div>
-      <div class="prices">
-        <div class="price-row"><span>1 Reel + Stories</span><strong>${rupees(c.reel)}</strong></div>
-        <div class="price-row"><span>3-month usage rights</span><strong>${rupees(c.usage)}</strong></div>
-        <div class="price-row total"><span>Combined total</span><strong>${rupees(c.total)}</strong></div>
-      </div>
-      <div class="actions"><a class="btn insta" href="${c.profile}" target="_blank" rel="noopener noreferrer">View Instagram ↗</a></div>
-    </article>`).join('') : '<div class="empty">No creators match your search.</div>';
-}
-search.addEventListener('input',render);
-render();
-</script>
-</body>
-</html>
+:root{--ink:#17212b;--muted:#687582;--line:#e7ebef;--accent:#b88a55;--bg:#f5f6f7;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.wrap{max-width:1180px;margin:36px auto;padding:0 22px}.hero{background:#17212b;color:#fff;border-radius:22px;padding:34px 38px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff20;border-radius:50%;right:-65px;top:-115px;box-shadow:0 0 0 30px #ffffff08,0 0 0 60px #ffffff05}
+.brand{font-size:12px;letter-spacing:.28em;color:#d5b48c;font-weight:700}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:18px 0 10px;letter-spacing:-.04em}.hero p{color:#c4cbd1;margin:0;max-width:620px}.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.stat{border:1px solid #ffffff26;border-radius:12px;padding:10px 14px;min-width:130px}.stat b{display:block;font-size:20px;color:#fff}.stat span{font-size:11px;color:#c4cbd1;text-transform:uppercase;letter-spacing:.12em}
+.section{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 2px 14px}.section h2{font-size:20px;margin:0}.section p{margin:0;color:var(--muted);font-size:12px}.tablebox{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 28px #15202b08}table{width:100%;border-collapse:collapse}thead{background:#f0f2f3}th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#65717b;padding:15px 16px;white-space:nowrap}td{padding:14px 16px;border-top:1px solid var(--line);vertical-align:middle}tbody tr:hover{background:#fafbfc}.num{color:#9a805f;font-weight:700;width:42px}.creator{font-weight:650}.handle a{color:#687582;text-decoration:none;font-size:13px}.handle a:hover{color:#9a6d3d;text-decoration:underline}.followers,.price{font-variant-numeric:tabular-nums;white-space:nowrap}.followers{font-weight:650}.price{font-weight:600}.tag{display:inline-block;background:#f5f0e9;color:#80603d;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:700}.foot{color:var(--muted);font-size:12px;margin:16px 4px 34px}.contact{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:flex;justify-content:space-between;gap:20px;align-items:center}.contact b{display:block;letter-spacing:.12em;font-size:12px}.contact span{color:var(--muted);font-size:13px}.contact a{color:#87633e;text-decoration:none;font-weight:650;white-space:nowrap}
+@media(max-width:760px){.wrap{margin:16px auto;padding:0 12px}.hero{padding:26px 22px}.tablebox{overflow-x:auto}table{min-width:760px}.section{align-items:start;flex-direction:column}.contact{align-items:flex-start;flex-direction:column}}
+@media print{body{background:#fff}.wrap{max-width:none;margin:0;padding:0}.hero{border-radius:0}.tablebox{box-shadow:none}.contact{break-inside:avoid}}
+</style></head>
+<body><main class="wrap">
+<header class="hero"><div class="brand">VAELQOR</div><h1>Creator<br>Catalogue</h1><p>A curated roster of creators for brand collaborations, sponsored content and social-first campaigns.</p><div class="stats"><div class="stat"><b>19</b><span>Creators</span></div><div class="stat"><b>1.075K–294K</b><span>Follower range</span></div><div class="stat"><b>INR</b><span>Commercials</span></div></div></header>
+<div class="section"><div><h2>Creator Line-up</h2><p>Ranked by follower count · Highest to lowest</p></div><span class="tag">BRAND PARTNERSHIPS</span></div>
+<div class="tablebox"><table><thead><tr><th>#</th><th>Creator</th><th>Instagram</th><th>Followers</th><th>Reel + Stories</th><th>Usage Rights</th></tr></thead><tbody>
+<tr><td class="num">01</td><td class="creator">Aishwarya Gupta</td><td class="handle"><a href="https://www.instagram.com/i.aishwaryagupta/" target="_blank" rel="noopener">@i.aishwaryagupta ↗</a></td><td class="followers">294K</td><td class="price">₹45,000</td><td class="price">₹10,000</td></tr>
+<tr><td class="num">02</td><td class="creator">Prajal Sharma</td><td class="handle"><a href="https://www.instagram.com/thepranjalsharmaa/" target="_blank" rel="noopener">@thepranjalsharmaa ↗</a></td><td class="followers">77K</td><td class="price">₹30,000</td><td class="price">₹15,000</td></tr>
+<tr><td class="num">03</td><td class="creator">Riya Shakya</td><td class="handle"><a href="https://www.instagram.com/riya_shakya_09/" target="_blank" rel="noopener">@riya_shakya_09 ↗</a></td><td class="followers">75K</td><td class="price">₹26,000</td><td class="price">₹18,000</td></tr>
+<tr><td class="num">04</td><td class="creator">Meenakshi Dwivedi</td><td class="handle"><a href="https://www.instagram.com/their_bubbles/" target="_blank" rel="noopener">@their_bubbles ↗</a></td><td class="followers">57K</td><td class="price">₹19,000</td><td class="price">₹9,000</td></tr>
+<tr><td class="num">05</td><td class="creator">Divya Rana</td><td class="handle"><a href="https://www.instagram.com/rana_divu098/" target="_blank" rel="noopener">@rana_divu098 ↗</a></td><td class="followers">55.3K</td><td class="price">₹22,000</td><td class="price">₹11,000</td></tr>
+<tr><td class="num">06</td><td class="creator">Kranti Bhalerao</td><td class="handle"><a href="https://www.instagram.com/heykrantii/" target="_blank" rel="noopener">@heykrantii ↗</a></td><td class="followers">51K</td><td class="price">₹24,000</td><td class="price">₹9,000</td></tr>
+<tr><td class="num">07</td><td class="creator">Chicstructures</td><td class="handle"><a href="https://www.instagram.com/chicstructures/" target="_blank" rel="noopener">@chicstructures ↗</a></td><td class="followers">49K+</td><td class="price">₹18,000</td><td class="price">₹12,000</td></tr>
+<tr><td class="num">08</td><td class="creator">Rupali Arora</td><td class="handle"><a href="https://www.instagram.com/rupali_arora_98/" target="_blank" rel="noopener">@rupali_arora_98 ↗</a></td><td class="followers">38K</td><td class="price">₹25,000</td><td class="price">₹19,000</td></tr>
+<tr><td class="num">09</td><td class="creator">Harshita Chhetri</td><td class="handle"><a href="https://www.instagram.com/khushi.chhetri_/" target="_blank" rel="noopener">@khushi.chhetri_ ↗</a></td><td class="followers">34K</td><td class="price">₹22,000</td><td class="price">₹10,000</td></tr>
+<tr><td class="num">10</td><td class="creator">Himani Mehta</td><td class="handle"><a href="https://www.instagram.com/_slayy_hiimanii_/" target="_blank" rel="noopener">@_slayy_hiimanii_ ↗</a></td><td class="followers">32.1K</td><td class="price">₹23,000</td><td class="price">₹12,000</td></tr>
+<tr><td class="num">11</td><td class="creator">Deeksha Porwal</td><td class="handle"><a href="https://www.instagram.com/deeksha_.02/" target="_blank" rel="noopener">@deeksha_.02 ↗</a></td><td class="followers">27.5K</td><td class="price">₹15,000</td><td class="price">₹10,000</td></tr>
+<tr><td class="num">12</td><td class="creator">Neha Singh</td><td class="handle"><a href="https://www.instagram.com/_.neha___08/" target="_blank" rel="noopener">@_.neha___08 ↗</a></td><td class="followers">21.7K</td><td class="price">₹12,000</td><td class="price">₹9,000</td></tr>
+<tr><td class="num">13</td><td class="creator">Nishi Seth</td><td class="handle"><a href="https://www.instagram.com/nishi8314/" target="_blank" rel="noopener">@nishi8314 ↗</a></td><td class="followers">18.2K</td><td class="price">₹15,000</td><td class="price">₹10,000</td></tr>
+<tr><td class="num">14</td><td class="creator">Ritika Chauhan</td><td class="handle"><a href="https://www.instagram.com/ritichauhan_/" target="_blank" rel="noopener">@ritichauhan_ ↗</a></td><td class="followers">15.77K</td><td class="price">₹15,000</td><td class="price">₹12,000</td></tr>
+<tr><td class="num">15</td><td class="creator">Gaishini Panmoli</td><td class="handle"><a href="https://www.instagram.com/meiluu._/" target="_blank" rel="noopener">@meiluu._ ↗</a></td><td class="followers">12.578K</td><td class="price">₹14,000</td><td class="price">₹9,000</td></tr>
+<tr><td class="num">16</td><td class="creator">Priyanka Borse</td><td class="handle"><a href="https://www.instagram.com/apli_piuu/" target="_blank" rel="noopener">@apli_piuu ↗</a></td><td class="followers">12K</td><td class="price">₹14,000</td><td class="price">₹6,000</td></tr>
+<tr><td class="num">17</td><td class="creator">Bharti Shrestha</td><td class="handle"><a href="https://www.instagram.com/bhartishrestha95/" target="_blank" rel="noopener">@bhartishrestha95 ↗</a></td><td class="followers">11K</td><td class="price">₹10,000</td><td class="price">₹9,000</td></tr>
+<tr><td class="num">18</td><td class="creator">Kunika Jain</td><td class="handle"><a href="https://www.instagram.com/kunika_jain/" target="_blank" rel="noopener">@kunika_jain ↗</a></td><td class="followers">10K</td><td class="price">₹12,000</td><td class="price">₹10,000</td></tr>
+<tr><td class="num">19</td><td class="creator">Ananya Ray</td><td class="handle"><a href="https://www.instagram.com/also__ananya_/" target="_blank" rel="noopener">@also__ananya_ ↗</a></td><td class="followers">1.075K</td><td class="price">₹5,000</td><td class="price">₹3,000</td></tr>
+</tbody></table></div>
+<div class="contact"><div><b>VAELQOR · CREATOR–BRAND PARTNERSHIPS</b><span>For campaign enquiries, creator availability and custom packages.</span></div><a href="mailto:vaelqor.collabs@gmail.com">vaelqor.collabs@gmail.com</a></div>
+<p class="foot">Commercials are indicative and subject to creator availability and final campaign scope. Follower counts may change over time. Usage rights, duration and platforms should be confirmed in the campaign agreement.</p>
+</main></body></html>
